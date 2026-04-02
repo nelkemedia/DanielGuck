@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 142 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 142 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 142 20% 10%;
+    --primary: 142 70% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 142 30% 94%;
+    --secondary-foreground: 142 20% 20%;
+    --muted: 142 10% 95%;
+    --muted-foreground: 142 10% 45%;
+    --accent: 142 30% 90%;
+    --accent-foreground: 142 30% 20%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 142 15% 88%;
+    --input: 142 15% 88%;
+    --ring: 142 70% 35%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* FullCalendar Customization */
+.fc {
+  font-family: inherit;
+}
+
+.fc-event {
+  cursor: pointer;
+  border-radius: 4px !important;
+  border: none !important;
+  padding: 1px 4px !important;
+  font-size: 0.78rem !important;
+}
+
+.fc-event.event-completed .fc-event-title,
+.fc-event.event-skipped .fc-event-title {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.fc-daygrid-event-dot {
+  display: none;
+}
+
+.fc-toolbar-title {
+  font-size: 1.1rem !important;
+  font-weight: 600;
+}
+
+.fc-button-primary {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+}
+
+.fc-button-primary:hover {
+  background-color: hsl(142 70% 30%) !important;
+}
+
+.fc-button-primary:disabled {
+  background-color: hsl(var(--muted)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.fc-day-today {
+  background-color: hsl(142 30% 97%) !important;
+}
+
+.fc-col-header-cell {
+  background-color: hsl(var(--secondary));
+}
+
+.fc-scrollgrid {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
